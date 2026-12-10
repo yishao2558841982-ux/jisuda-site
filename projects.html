@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能网联项目成果 - [实训室名称]</title>
+  <meta name="description" content="智能网联项目成果集中展示车路协同交叉路口优化、低速自动驾驶感知平台、汽车信息安全检测等真实课题，每个项目标明要解决的问题、技术路线与可量化结果，便于评估合作空间。">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="canonical" href="https://jisuda.cc/projects.html">
+  <meta property="og:title" content="智能网联项目成果 - [实训室名称]">
+  <meta property="og:description" content="智能网联项目成果集中展示车路协同交叉路口优化、低速自动驾驶感知平台、汽车信息安全检测等真实课题，每个项目标明要解决的问题、技术路线与可量化结果，便于评估合作空间。">
+  <!-- og:image 指向规划路径：1200×630 分享图 /assets/og-cover.png 待补；补齐前社交分享卡无缩略图（非阻塞） -->
+  <meta property="og:image" content="https://jisuda.cc/assets/og-cover.png">
+  <meta property="og:url" content="https://jisuda.cc/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="[实训室名称]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智能网联项目成果 - [实训室名称]">
+  <meta name="twitter:description" content="智能网联项目成果集中展示车路协同交叉路口优化、低速自动驾驶感知平台、汽车信息安全检测等真实课题，每个项目标明要解决的问题、技术路线与可量化结果，便于评估合作空间。">
+  <meta name="twitter:image" content="https://jisuda.cc/assets/og-cover.png">
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/style.css">
+  <!-- BreadcrumbList 的 item 已改为绝对 URL（结构化数据要求），name 与页面对齐、保持展示类占位不动 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://jisuda.cc/" },
+      { "@type": "ListItem", "position": 2, "name": "项目成果", "item": "https://jisuda.cc/projects.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="site-nav__inner">
+        <a class="site-nav__logo" href="index.html" aria-label="[实训室名称] 首页">
+          <svg class="site-nav__logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M12 2 20.5 7v10L12 22 3.5 17V7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 12h8M12 8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>[实训室名称]</span>
+        </a>
+        <div class="site-nav__actions">
+          <a class="site-nav__quick-contact" href="contact.html">联系</a>
+          <button class="site-nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="展开导航菜单">
+            <span class="site-nav__bar"></span>
+            <span class="site-nav__bar"></span>
+            <span class="site-nav__bar"></span>
+          </button>
+        </div>
+        <ul class="site-nav__menu" id="primary-menu">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">首页</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="research.html">研究方向</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="projects.html" aria-current="page">项目成果</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="team.html">团队成员</a></li>
+          <li class="site-nav__item site-nav__item--contact"><a class="site-nav__link" href="contact.html">联系</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 区块 1：首屏 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+          <h1 class="hero__title" id="hero-title">从仿真到实车，这些项目都跑在真实设备上</h1>
+          <p class="lead hero__lead">每个项目写清楚要解决的问题、用的技术路线和拿到的结果，方便判断能不能一起做。</p>
+          <div class="hero__actions">
+            <a class="button button--secondary" href="research.html">看研究方向</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 筛选条（P1）：无 JS 时 hidden，项目卡全部显示 -->
+    <section class="section" aria-labelledby="project-list-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="project-list-title">项目列表</h2>
+        <div class="filter-bar" data-filter-bar hidden role="group" aria-label="按方向筛选项目">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">
+            <svg class="filter-chip__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            全部
+          </button>
+          <button class="filter-chip" type="button" data-filter="车联网 V2X" aria-pressed="false">
+            <svg class="filter-chip__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            车联网 V2X
+          </button>
+          <button class="filter-chip" type="button" data-filter="车路协同" aria-pressed="false">
+            <svg class="filter-chip__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            车路协同
+          </button>
+          <button class="filter-chip" type="button" data-filter="自动驾驶感知与决策" aria-pressed="false">
+            <svg class="filter-chip__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            自动驾驶感知与决策
+          </button>
+          <button class="filter-chip" type="button" data-filter="智能网联汽车" aria-pressed="false">
+            <svg class="filter-chip__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            智能网联汽车
+          </button>
+        </div>
+
+        <!-- 区块 2–4：项目卡片 -->
+        <div class="project-grid">
+          <article class="card project-card" data-tags="车联网 V2X|车路协同" aria-labelledby="project-1">
+            <div class="placeholder placeholder--project project-card__cover" role="img" aria-label="基于 C-V2X 的交叉路口通行优化 配图占位">
+              <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m3 16 5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="placeholder__text">项目配图待补</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title project-card__title" id="project-1">基于 C-V2X 的交叉路口通行优化</h3>
+              <p class="card__desc"><strong>要解决的问题：</strong>路口红灯等待与起步不同步，造成通行效率低、油耗高。</p>
+              <p class="card__desc"><strong>做了什么：</strong>部署 RSU 与 OBU，采集路口车流，做绿灯最优速度引导与协同通行。</p>
+              <p class="card__desc project-card__result"><strong>结果：</strong>通行效率提升<span class="numeric">【待替换：N】</span>%，平均等待时间下降<span class="numeric">【待替换：N】</span>秒。</p>
+              <p class="project-card__meta">相关方向：车联网 V2X、车路协同<br>执行时间 / 合作单位：<span class="numeric">【待替换：起止年月】</span> / 【待替换：合作单位】</p>
+              <div class="card__tags">
+                <span class="tag">车联网 V2X</span>
+                <span class="tag">车路协同</span>
+              </div>
+              <div class="project-card__foot">
+                <a class="project-card__link" href="#" aria-disabled="true">查看详情 →</a>
+                <span class="project-card__link-note">详情页建设中</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tags="自动驾驶感知与决策" aria-labelledby="project-2">
+            <div class="placeholder placeholder--project project-card__cover" role="img" aria-label="低速自动驾驶感知与决策实训平台 配图占位">
+              <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m3 16 5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="placeholder__text">项目配图待补</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title project-card__title" id="project-2">低速自动驾驶感知与决策实训平台</h3>
+              <p class="card__desc"><strong>要解决的问题：</strong>自动驾驶教学缺一套能完整跑通感知到控制闭环的平台。</p>
+              <p class="card__desc"><strong>做了什么：</strong>激光雷达与视觉融合感知，做定位与路径规划，在园区场景实现自主循迹与避障。</p>
+              <p class="card__desc project-card__result"><strong>结果：</strong>定位精度<span class="numeric">【待替换：N】</span>厘米，障碍物识别准确率<span class="numeric">【待替换：N】</span>%。</p>
+              <p class="project-card__meta">相关方向：自动驾驶感知与决策<br>执行时间 / 合作单位：<span class="numeric">【待替换：起止年月】</span> / 【待替换：合作单位】</p>
+              <div class="card__tags">
+                <span class="tag">自动驾驶感知与决策</span>
+              </div>
+              <div class="project-card__foot">
+                <a class="project-card__link" href="#" aria-disabled="true">查看详情 →</a>
+                <span class="project-card__link-note">详情页建设中</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tags="智能网联汽车" aria-labelledby="project-3">
+            <div class="placeholder placeholder--project project-card__cover" role="img" aria-label="智能网联汽车信息安全检测平台 配图占位">
+              <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m3 16 5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="placeholder__text">项目配图待补</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title project-card__title" id="project-3">智能网联汽车信息安全检测平台</h3>
+              <p class="card__desc"><strong>要解决的问题：</strong>车载 <span class="term">CAN</span> 总线缺乏系统的渗透测试与防护验证手段。</p>
+              <p class="card__desc"><strong>做了什么：</strong>搭建总线渗透测试台架，做报文重放与入侵检测，输出检测方法。</p>
+              <p class="card__desc project-card__result"><strong>结果：</strong>形成检测报告<span class="numeric">【待替换：N】</span>份，申请专利<span class="numeric">【待替换：N】</span>项。</p>
+              <p class="project-card__meta">相关方向：智能网联汽车<br>执行时间 / 合作单位：<span class="numeric">【待替换：起止年月】</span> / 【待替换：合作单位】</p>
+              <div class="card__tags">
+                <span class="tag">智能网联汽车</span>
+              </div>
+              <div class="project-card__foot">
+                <a class="project-card__link" href="#" aria-disabled="true">查看详情 →</a>
+                <span class="project-card__link-note">详情页建设中</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 5：成果数据条 -->
+    <section class="section section--alt" aria-label="成果数据">
+      <div class="container">
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__value">—</p>
+            <p class="stat__label">横向课题【待替换：N】项</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">—</p>
+            <p class="stat__label">发表论文【待替换：N】篇</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">—</p>
+            <p class="stat__label">授权专利【待替换：N】项</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">—</p>
+            <p class="stat__label">竞赛获奖【待替换：N】项</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 6：CTA -->
+    <section class="section" aria-labelledby="projects-cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <h2 class="cta-panel__title" id="projects-cta-title">有相似的问题？</h2>
+          <p class="cta-panel__body">把场景和想要的结果发给我们，按方向对接老师。</p>
+          <div class="cta-panel__action">
+            <a class="button button--primary button--mailto" href="#" data-mailto="project">发邮件聊项目合作</a>
+            <p class="cta-panel__hint">客户端没打开？复制下方邮箱发送。</p>
+            <div class="copy-email" id="projects-mail">
+              <span class="copy-email__value" data-mailto-email="project" title="[联系邮箱]">[联系邮箱]</span>
+              <button class="copy-email__button" type="button" data-copy-for="projects-mail" data-copy-status="projects-mail-status" aria-label="复制邮箱地址">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                  <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+            </div>
+            <p class="copy-email__status" id="projects-mail-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">[实训室名称]</p>
+          <p class="site-footer__tagline">聚焦智能网联汽车与车路协同的实训与科研平台。</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">页面导航</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">首页</a></li>
+            <li><a class="site-footer__link" href="research.html">研究方向</a></li>
+            <li><a class="site-footer__link" href="projects.html">项目成果</a></li>
+            <li><a class="site-footer__link" href="team.html">团队成员</a></li>
+            <li><a class="site-footer__link" href="contact.html">联系</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">联系方式</h2>
+          <p><a class="site-footer__email" href="#" data-mailto="cooperation" data-mailto-email="cooperation">[联系邮箱]</a></p>
+          <p class="caption">单位：[所属单位]</p>
+          <p class="caption">地址：[地址]</p>
+          <p class="caption">电话：[电话]</p>
+        </div>
+      </div>
+      <div class="site-footer__meta">
+        <span>[备案号]</span>
+        <span>© [待替换：年份] [实训室名称]</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="返回顶部" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <script src="src/js/main.js" defer></script>
+</body>
+</html>

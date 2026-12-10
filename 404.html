@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面未找到 - [实训室名称]</title>
+  <meta name="description" content="您访问的页面不存在或已移动，可返回首页继续浏览。">
+  <!-- 404 页不参与收录：noindex，且不设 canonical -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/style.css">
+  <style>
+    /* 仅 404 页的居中版式；配色全部复用 tokens.css 变量，不改全站样式源 */
+    .notfound {
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 0;
+    }
+    .notfound__inner { max-width: 620px; }
+    .notfound__code {
+      font-family: var(--font-mono);
+      font-size: clamp(72px, 18vw, 128px);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin: 0 0 16px;
+      letter-spacing: 2px;
+    }
+    .notfound__title { margin: 0 0 16px; }
+    .notfound__desc { margin: 0 0 32px; }
+    .notfound__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="site-nav__inner">
+        <a class="site-nav__logo" href="index.html" aria-label="[实训室名称] 首页">
+          <svg class="site-nav__logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M12 2 20.5 7v10L12 22 3.5 17V7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 12h8M12 8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>[实训室名称]</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="notfound" aria-labelledby="notfound-title">
+      <div class="container">
+        <div class="notfound__inner">
+          <p class="notfound__code" aria-hidden="true">404</p>
+          <h1 class="notfound__title" id="notfound-title">这个页面走丢了</h1>
+          <p class="lead notfound__desc">你访问的地址不存在，或者已经搬家。回到首页，从这里重新开始。</p>
+          <div class="notfound__actions">
+            <a class="button button--primary" href="index.html">返回首页</a>
+            <a class="button button--secondary" href="contact.html">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__meta">
+        <span>[备案号]</span>
+        <span>© [待替换：年份] [实训室名称]</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* ============================================================
+   tokens.css — [实训室名称] 展示站 全站唯一样式变量源
+   色板 / 字号 / 间距由 docs/design-spec.md 冻结，勿在别处硬编码
+   ============================================================ */
+
+:root {
+  /* ---- 中性色阶（11） ---- */
+  --n-50:  #F5F7FB;
+  --n-100: #E6EBF5;
+  --n-200: #C9D2E3;
+  --n-300: #9AA6BF;
+  --n-400: #8B97B2;
+  --n-500: #7E89A3;
+  --n-600: #64748B;
+  --n-700: #3A4560;
+  --n-800: #2A3450;
+  --n-900: #151B2E;
+  --n-950: #0B1120;
+
+  /* ---- 背景 / 表面（5） ---- */
+  --color-bg:            #0B1120;
+  --color-bg-alt:        #0F1628;
+  --color-surface:       #151B2E;
+  --color-surface-hover: #1E2740;
+  --color-surface-inset: #0E1526;
+
+  /* ---- 前景（6） ---- */
+  --color-text:          #F5F7FB;
+  --color-text-body:     #C9D2E3;
+  --color-text-muted:    #9AA6BF;
+  --color-text-caption:  #8B97B2;
+  --color-text-disabled: #7E89A3;
+  --color-on-accent:     #06121F;
+
+  /* ---- 身份色 1 · 主亮色 青（5） ---- */
+  --color-accent:           #38BDF8;
+  --color-accent-hover:     #7DD3FC;
+  --color-accent-active:    #0369A1;
+  --color-accent-soft:      #16283A;
+  --color-accent-soft-text: #7DD3FC;
+
+  /* ---- 身份色 2 · 辅亮色 紫（5） ---- */
+  --color-accent-2:           #A78BFA;
+  --color-accent-2-hover:     #C4B5FD;
+  --color-accent-2-active:    #7C3AED;
+  --color-accent-2-soft:      #241B3A;
+  --color-accent-2-soft-text: #C4B5FD;
+
+  /* ---- 语义色（4） ---- */
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger:  #F87171;
+  --color-info:    #60A5FA;
+
+  /* ---- 描边 / 焦点（4） ---- */
+  --color-border:        #2A3450;
+  --color-border-strong: #64748B;
+  --color-divider:       #232C44;
+  --color-focus:         #38BDF8;
+
+  /* ---- 字体栈（2）：纯系统字体，零外部依赖 ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+
+  /* ---- 字号阶梯 · mobile 基准（8） ---- */
+  --fs-h1:      34px;
+  --fs-h2:      26px;
+  --fs-h3:      21px;
+  --fs-h4:      18px;
+  --fs-lead:    17px;
+  --fs-body:    16px;
+  --fs-caption: 14px;
+  --fs-mini:    12px;
+
+  /* ---- 行高（6） ---- */
+  --lh-h1:      1.25;
+  --lh-h2:      1.30;
+  --lh-h3:      1.35;
+  --lh-h4:      1.40;
+  --lh-body:    1.75;
+  --lh-caption: 1.60;
+
+  /* ---- 字重 / 字距（8） ---- */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --ls-h1:      -0.02em;
+  --ls-h2:      -0.01em;
+  --ls-body:     0;
+  --ls-caption:  0.02em;
+
+  /* ---- 间距刻度 · 4 基数（10） ---- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ---- 布局（10） ---- */
+  --container-max: 1200px;
+  --container-pad: 20px;
+  --section-gap:   56px;
+  --grid-gap:      16px;
+  --card-pad:      20px;
+  --nav-height:    60px;
+  --tap-min:       44px;
+  --text-measure:  68ch;
+  --hero-min:      440px;
+  --stat-split:    2px;
+
+  /* ---- 圆角 / 描边 / 阴影（8） ---- */
+  --radius-sm:   6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-card:       inset 0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.28);
+  --shadow-card-hover: 0 0 0 1px rgba(56,189,248,.35), 0 12px 32px rgba(0,0,0,.40);
+  --shadow-glow:       0 0 24px rgba(56,189,248,.25);
+
+  /* ---- 动效（3） ---- */
+  --transition-fast: 150ms;
+  --transition-base: 240ms;
+  --ease: cubic-bezier(.2,.7,.2,1);
+
+  /* ---- 断点值 · 仅文档/JS 读取，不进 @media（3） ---- */
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+}
+
+/* ---------- 断点覆盖：同名变量，style.css 无需分支 ---------- */
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 40px;  --fs-h2: 30px; --fs-h3: 24px;
+    --fs-h4: 19px;  --fs-lead: 18px;
+    --lh-h1: 1.20;  --lh-h2: 1.25;
+    --container-pad: 32px;
+    --section-gap: 80px;
+    --grid-gap: 24px;
+    --card-pad: 24px;
+    --nav-height: 64px;
+    --hero-min: 520px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-h1: 48px;  --fs-h2: 34px; --fs-h3: 26px; --fs-h4: 20px;
+    --section-gap: 96px;
+    --container-pad: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --fs-h1: 56px;  --fs-h2: 40px; --fs-h3: 28px; --fs-h4: 21px;
+    --section-gap: 112px;
+  }
+}

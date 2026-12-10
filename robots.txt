@@ -1,0 +1,12 @@
+# robots.txt — [实训室名称] 展示站
+# 静态展示站，无敏感目录、无后台、无用户数据，欢迎搜索引擎完整收录。
+# 部署到 Cloudflare Pages 后应为站点根：https://jisuda.cc/robots.txt
+
+User-agent: *
+Allow: /
+
+# 不设置 Disallow：本站无 /admin、/private、/api 等需屏蔽路径。
+# 若未来新增后台或测试目录，再在此处追加 Disallow 规则。
+
+# Sitemap 必须是「绝对 URL」；域名已固定为 https://jisuda.cc。
+Sitemap: https://jisuda.cc/sitemap.xml
