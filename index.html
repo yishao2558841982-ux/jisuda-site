@@ -70,28 +70,77 @@
   </header>
 
   <main id="main">
-    <!-- 区块 1：首屏（一主一次：主按钮实底青，次按钮描边） -->
+    <!-- 区块 1：首屏（左文右图；一主一次：主按钮实底青，次按钮描边） -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
-        <div class="hero__inner">
-          <h1 class="hero__title" id="hero-title">[实训室名称]：聚焦智能网联汽车与车路协同的实训与科研平台</h1>
-          <p class="lead hero__lead">从传感器感知、决策规划到车路协同，五个研究方向配真车与路侧设备，课程和项目都按真实工程流程来做。</p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="research.html">看研究方向</a>
-            <a class="button button--secondary" href="projects.html">浏览项目成果</a>
+        <div class="hero__inner hero__inner--wide">
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <h1 class="hero__title" id="hero-title">欢迎来到智能网联汽车研究中心</h1>
+              <p class="lead hero__lead">从传感器感知、决策规划到车路协同，五个研究方向配真车与路侧设备，课程和项目都按真实工程流程来做。</p>
+              <div class="hero__actions">
+                <a class="button button--primary" href="research.html">看研究方向</a>
+                <a class="button button--secondary" href="projects.html">浏览项目成果</a>
+              </div>
+              <p class="caption hero__note">成立于【待替换：成立年份】，现有【待替换：设备台套数】台套设备、承担横向课题【待替换：N】项、合作企业【待替换：N】家。</p>
+            </div>
+            <div class="hero__media">
+              <picture>
+                <source srcset="assets/images/shisuda-hero.webp" type="image/webp">
+                <img class="hero__img" src="assets/images/shisuda-hero.png"
+                     alt="食速达自动驾驶外卖配送车行驶在校园道路上，车身集成感知传感器与封闭式配送箱"
+                     width="1536" height="1024" loading="eager" fetchpriority="high">
+              </picture>
+            </div>
           </div>
-          <p class="caption hero__note">成立于【待替换：成立年份】，现有【待替换：设备台套数】台套设备、承担横向课题【待替换：N】项、合作企业【待替换：N】家。</p>
         </div>
       </div>
     </section>
 
-    <!-- 区块 2：我们做什么 -->
+    <!-- 区块 2：四栏特性区（原「我们做什么」导语与数据条原样并入） -->
     <section class="section section--alt" aria-labelledby="about-title">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">ABOUT</span>
+          <span class="eyebrow">CAPABILITIES</span>
           <h2 id="about-title">我们做什么</h2>
           <p>[实训室名称]围绕智能网联汽车产业链搭建实训与科研环境，覆盖单车智能的感知与决策、车与车及车与路的 V2X 通信，以及路侧感知与交通系统仿真。学生用与产业同型的设备完成课程实验和项目，企业在这里做方案验证与人才联合培养。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature">
+            <p class="feature__word">PERCEPTION</p>
+            <h3 class="feature__title">感知</h3>
+            <ul class="feature__list">
+              <li>多传感器融合</li>
+              <li>定位</li>
+              <li>目标识别</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <p class="feature__word">DECISION</p>
+            <h3 class="feature__title">决策</h3>
+            <ul class="feature__list">
+              <li>决策规划</li>
+              <li>路径规划</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <p class="feature__word">COOPERATION</p>
+            <h3 class="feature__title">协同</h3>
+            <ul class="feature__list">
+              <li>车联网 V2X</li>
+              <li>OBU/RSU 与 C-V2X 消息交互</li>
+              <li>车路协同</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <p class="feature__word">OPERATION</p>
+            <h3 class="feature__title">运营</h3>
+            <ul class="feature__list">
+              <li>实训设备</li>
+              <li>课程实验</li>
+              <li>校企联合培养</li>
+            </ul>
+          </article>
         </div>
         <div class="stats" role="group" aria-label="实训室概览数据">
           <div class="stat">
@@ -114,7 +163,40 @@
       </div>
     </section>
 
-    <!-- 区块 3：五个研究方向（速览） -->
+    <!-- 区块 3：食速达展示区（左文右图；水印保持完整不裁切） -->
+    <section class="section showcase" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="showcase__inner">
+          <div class="showcase__body">
+            <span class="eyebrow">SHISUDA</span>
+            <h2 id="showcase-title">食速达无人配送</h2>
+            <p>低速自动驾驶感知与决策平台。</p>
+            <ul class="feature__list">
+              <li>园区场景自主循迹</li>
+              <li>多传感器融合、定位</li>
+              <li>路径规划</li>
+            </ul>
+            <p class="space-top-6"><a class="button button--link" href="projects.html">了解项目 →</a></p>
+          </div>
+          <div class="showcase__grid">
+            <picture>
+              <source srcset="assets/images/shisuda-side.webp" type="image/webp">
+              <img class="showcase__img" src="assets/images/shisuda-side.png"
+                   alt="食速达无人配送车侧面特写，展示车顶激光雷达与封闭式配送箱"
+                   width="1024" height="1024" loading="lazy" decoding="async">
+            </picture>
+            <picture>
+              <source srcset="assets/images/shisuda-campus.webp" type="image/webp">
+              <img class="showcase__img" src="assets/images/shisuda-campus.png"
+                   alt="校园场景中学生使用手机扫码，从食速达无人配送车取餐"
+                   width="1024" height="1024" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 4：五个研究方向（速览） -->
     <section class="section" aria-labelledby="directions-title">
       <div class="container">
         <div class="section__head">

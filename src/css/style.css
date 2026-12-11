@@ -1319,6 +1319,145 @@ ol {
   background-color: var(--color-surface-hover);
 }
 
+/* ---------- 首页改版：Hero 图文分栏 ---------- */
+/* 仅首页放宽 hero__inner 的文字栏宽限制，内页沿用原 68ch 规则 */
+.hero__inner--wide {
+  max-width: none;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.hero__copy .hero__title {
+  max-width: 12em;
+}
+
+.hero__media,
+.hero__media picture,
+.showcase__grid picture {
+  display: block;
+  width: 100%;
+}
+
+.hero__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- 首页改版：四栏特性区 ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.feature {
+  min-height: 240px;
+  padding: var(--card-pad);
+}
+
+.feature__word {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caption);
+  color: var(--color-accent-soft-text);
+  text-transform: uppercase;
+}
+
+.feature__title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+.feature__list {
+  list-style: none;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-body);
+}
+
+.feature__list li {
+  position: relative;
+  padding-left: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.feature__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+}
+
+/* ---------- 首页改版：食速达展示区 ---------- */
+.showcase__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.showcase__body {
+  max-width: var(--text-measure);
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.showcase__img {
+  width: 100%;
+  height: auto;
+  /* 原图 1:1：按 1:1 显示即不裁切，完整保留右下角 AI 生成合规水印 */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .showcase__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
 /* ---------- 降级：降低动态效果 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
