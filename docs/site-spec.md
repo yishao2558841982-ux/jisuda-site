@@ -108,11 +108,11 @@
 
 | 映射键 | 常量 | 默认值 | 对应内容入口 |
 |---|---|---|---|
-| `partnership` | `SITE_EMAILS.partnership` | `[联系邮箱]` | 商务合作（首页 / 产品中心 / 联系我们主按钮、页脚） |
-| `franchise` | `SITE_EMAILS.franchise` | `[联系邮箱]` | 渠道加盟（联系我们） |
-| `media` | `SITE_EMAILS.media` | `[联系邮箱]` | 媒体与其他（联系我们） |
+| `partnership` | `SITE_EMAILS.partnership` | `[待补充：商务合作邮箱]` | 商务合作（首页 / 产品中心 / 联系我们主按钮、页脚） |
+| `franchise` | `SITE_EMAILS.franchise` | `[待补充：加盟合作邮箱]` | 渠道加盟（联系我们） |
+| `media` | `SITE_EMAILS.media` | `[待补充：媒体联系邮箱]` | 媒体与其他（联系我们） |
 
-三键默认值指向同一占位 `[联系邮箱]`。老板填一个邮箱 → 改一处默认值；填三个 → 分别替换对应键；**前端代码不用动**。三个入口本轮全部保留，与 `docs/company-content-plan.md` 联系页一致。
+三键默认值分别指向各用途的待补充占位（当前均为未填状态，与 `src/js/main.js` 现值一致）。老板填哪类邮箱就替换对应键的默认值；若三类共用一个邮箱，把三处填成同一个即可，**前端代码不用动**。三个入口本轮全部保留，与 `docs/company-content-plan.md` 联系页一致。
 
 > **旧键对照**：v1.1 的 `partnership / student / visits` 已废弃，分别对应现在的 `partnership / franchise / media`。旧入口「学生加入咨询」「参观预约」「找老师咨询」「研究方向咨询」已不存在，不得在新页面出现。
 
@@ -152,7 +152,7 @@
 | `TeamMember.avatar` | string | 选填 | 头像相对路径；未定前用纯色块，不用假头像 |
 | `SiteMeta.siteName` | string | 必填 | 苏州邻配人工智能科技有限公司（简称「邻配智驾」） |
 | `SiteMeta.org` | string | 必填 | `[所属单位]` |
-| `SiteMeta.email` | string | 必填 | `[联系邮箱]`，默认兜底邮箱；三键映射未单独替换时所有入口均指向它 |
+| `SiteMeta.email` | string | 必填 | `[联系邮箱]`，兜底邮箱占位；具体入口收件人以 `SITE_EMAILS` 三键的当前值为准 |
 | `SiteMeta.emailPartnership` | string | 必填 | `[商务合作邮箱]`，映射键 `partnership`；默认值 `[联系邮箱]` |
 | `SiteMeta.emailFranchise` | string | 必填 | `[加盟合作邮箱]`，映射键 `franchise`；默认值 `[联系邮箱]` |
 | `SiteMeta.emailMedia` | string | 必填 | `[媒体联系邮箱]`，映射键 `media`；默认值 `[联系邮箱]` |
@@ -302,7 +302,7 @@ index.html →（导航「联系我们」）→ contact.html → mailto → 完�
 | **转化不可量化** | mailto 无法统计点击与提交量 | 首发接受；P2 再评估云函数表单或埋点；期间以邮件量人工统计 |
 | **静态托管目录跳转行为** | 访问 `/research/` 可能 404 | 所有内链写全 `.html` 文件名，见第 7、9 节 |
 | **图片素材未定** | 网图版权与「货不对板」风险高 | 统一标注「配图待定（实拍图/授权网图二选一）」；实拍须为本公司真实素材，网图须有授权且车型/场景相符；产品外观与团队照片不得用网图冒充 |
-| **邮箱数量未定** | 三类用途可能共用一个邮箱，也可能拆成三个；若前端按单一常量实现，会与文案的三入口对不上（G1 已实际发生） | 采用 `SITE_EMAILS` 三键映射（`partnership` / `franchise` / `media`），三键默认同指 `[联系邮箱]`；填一个邮箱改一处默认值、填三个分别替换，前端代码不用动；共用一个邮箱时删掉多余入口，见第 5.2 节 |
+| **邮箱数量未定** | 三类用途可能共用一个邮箱，也可能拆成三个；若前端按单一常量实现，会与文案的三入口对不上（G1 已实际发生） | 采用 `SITE_EMAILS` 三键映射（`partnership` / `franchise` / `media`），三键默认值分别为三个待补充邮箱占位；填哪类改哪个键，共用邮箱则三处填同一个，前端代码不用动，见第 5.2 节 |
 | **文档与代码可能不同步** | 规格卡写新键但代码仍是旧键时，上线后出现「文档说 A、代码跑 B」 | 改契约须先同步本规格卡与 `docs/company-content-plan.md`，再改 `src/js/main.js`；上线前按第 5.2 节自测三个入口 |
 
 ---
