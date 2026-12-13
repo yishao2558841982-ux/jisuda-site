@@ -254,22 +254,22 @@ ol {
   overflow-wrap: anywhere;
 }
 
-/* 官方青蓝 Logo 用白底 chip 承载，避免压在淡紫导航上撞色 */
+/* 导航 logo 透明无边框，贴合淡紫导航，消除白块（页脚深底 chip 不受影响） */
 .site-nav__logo-chip {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  padding: var(--space-1);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: var(--radius-md);
 }
 
 .site-nav__logo-icon {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: auto;
+  height: 34px;
 }
 
 .site-nav__logo-mark {
@@ -1640,6 +1640,9 @@ ol {
   background-image: url("../assets/backgrounds/bg-lab.webp");
   background-size: cover;
   background-position: center center;
+  /* 覆盖 .hero::before 的 1px 顶线高度与半透明，否则背景层塌缩成 1px */
+  height: auto;
+  opacity: 1;
 }
 
 /* WebP 主用 + PNG 兜底（image-set，现代浏览器走 WebP） */
@@ -1766,6 +1769,10 @@ ol {
   bottom: 0;
   left: 0;
   width: 56%;
+  /* 覆盖 .hero::before 继承来的 right:0 / 1px 高度 / 半透明，避免背景层塌缩 */
+  right: auto;
+  height: auto;
+  opacity: 1;
   background: url("../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
