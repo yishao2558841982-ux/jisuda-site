@@ -59,7 +59,7 @@
 .hero--bg::before {
   content: "";
   position: absolute; inset: 0; z-index: -2;
-  background-image: url("../assets/backgrounds/bg-lab.webp"); /* 各页替换 */
+  background-image: url("../../assets/backgrounds/bg-lab.webp"); /* 各页替换 */
   background-size: cover;
   background-position: center center;
 }
@@ -68,8 +68,8 @@
 @supports (background-image: image-set(url("x.webp") type("image/webp"))) {
   .hero--bg::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-lab.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-lab.png")  type("image/png")
+      url("../../assets/backgrounds/bg-lab.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-lab.png")  type("image/png")
     );
   }
 }
@@ -132,7 +132,7 @@
   content: ""; position: absolute; z-index: -2;
   top: 0; bottom: 0; left: 0;
   width: 56%;                    /* 对应 .hero__grid 左 5/12 ≈ 42%，留余量到 56% 保证渐变自然 */
-  background: url("../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
+  background: url("../../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
 /* 叠加左重右无的渐隐遮罩，让背景右缘自然融入白底 */

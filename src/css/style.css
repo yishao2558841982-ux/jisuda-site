@@ -1637,7 +1637,7 @@ ol {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("../assets/backgrounds/bg-lab.webp");
+  background-image: url("../../assets/backgrounds/bg-lab.webp");
   background-size: cover;
   background-position: center center;
   /* 覆盖 .hero::before 的 1px 顶线高度与半透明，否则背景层塌缩成 1px */
@@ -1649,8 +1649,8 @@ ol {
 @supports (background-image: image-set(url("x.webp") type("image/webp"))) {
   .hero--bg::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-lab.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-lab.png")  type("image/png")
+      url("../../assets/backgrounds/bg-lab.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-lab.png")  type("image/png")
     );
   }
 }
@@ -1704,55 +1704,55 @@ ol {
 /* ---- 各页背景图与定位（主体不被切） ---- */
 /* projects：隧道小车在中下部，背景略上移 */
 .hero--projects::before {
-  background-image: url("../assets/backgrounds/bg-tunnel.webp");
+  background-image: url("../../assets/backgrounds/bg-tunnel.webp");
   background-position: center 58%;
 }
 /* research：实验室居中 */
 .hero--research::before {
-  background-image: url("../assets/backgrounds/bg-lab.webp");
+  background-image: url("../../assets/backgrounds/bg-lab.webp");
   background-position: center center;
 }
 /* team：地球在左，背景左对齐 */
 .hero--team::before {
-  background-image: url("../assets/backgrounds/bg-globe.webp");
+  background-image: url("../../assets/backgrounds/bg-globe.webp");
   background-position: left center;
 }
 /* contact：城市天际线在底部 */
 .hero--contact::before {
-  background-image: url("../assets/backgrounds/bg-city.webp");
+  background-image: url("../../assets/backgrounds/bg-city.webp");
   background-position: center 70%;
 }
 /* 404：隧道中央小车 */
 .hero--404::before {
-  background-image: url("../assets/backgrounds/bg-tunnel.webp");
+  background-image: url("../../assets/backgrounds/bg-tunnel.webp");
   background-position: center 60%;
 }
 /* 各页 image-set 兜底覆盖 */
 @supports (background-image: image-set(url("x.webp") type("image/webp"))) {
   .hero--projects::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-tunnel.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-tunnel.png")  type("image/png"));
   }
   .hero--research::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-lab.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-lab.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-lab.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-lab.png")  type("image/png"));
   }
   .hero--team::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-globe.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-globe.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-globe.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-globe.png")  type("image/png"));
   }
   .hero--contact::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-city.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-city.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-city.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-city.png")  type("image/png"));
   }
   .hero--404::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-tunnel.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-tunnel.png")  type("image/png"));
   }
 }
 
@@ -1773,14 +1773,14 @@ ol {
   right: auto;
   height: auto;
   opacity: 1;
-  background: url("../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
+  background: url("../../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
 @supports (background-image: image-set(url("x.webp") type("image/webp"))) {
   .hero--local-bg::before {
     background-image: image-set(
-      url("../assets/backgrounds/bg-city.webp") type("image/webp"),
-      url("../assets/backgrounds/bg-city.png")  type("image/png"));
+      url("../../assets/backgrounds/bg-city.webp") type("image/webp"),
+      url("../../assets/backgrounds/bg-city.png")  type("image/png"));
   }
 }
 /* 首页 H1/副标题/可信条反白，仅作用于 .hero__copy 内 */
