@@ -1618,3 +1618,222 @@ ol {
   color: var(--color-accent-soft-text);
   overflow-wrap: anywhere;
 }
+
+/* ============================================================
+   背景图落地（6 页 × 4 张深色背景图）
+   深色 Hero + 白字 + 深紫渐变遮罩；正文区仍白底淡紫不动
+   背景放 ::before(z-index:-2)、遮罩放 ::after(z-index:-1)，不碰 DOM 结构
+   ============================================================ */
+
+/* ---- 全幅 banner：背景层（默认 bg-lab，各页定位类覆盖图与定位） ---- */
+.hero--bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero--bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../assets/backgrounds/bg-lab.webp");
+  background-size: cover;
+  background-position: center center;
+}
+
+/* WebP 主用 + PNG 兜底（image-set，现代浏览器走 WebP） */
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .hero--bg::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-lab.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-lab.png")  type("image/png")
+    );
+  }
+}
+
+/* ---- 遮罩三档 ---- */
+/* 全幅（projects / research / team） */
+.bg-scrim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    rgba(18,11,32,.85) 0%, rgba(18,11,32,.68) 45%, rgba(18,11,32,.35) 100%);
+}
+/* 首页局部背景：左重右无 */
+.bg-scrim--local::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    rgba(18,11,32,.82) 0%, rgba(18,11,32,.45) 52%, rgba(18,11,32,0) 78%);
+}
+/* 窄 banner（contact / 404） */
+.bg-scrim--light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(18,11,32,.62);
+}
+
+/* ---- 深色 Hero 文字反白 ---- */
+.hero--bg .hero__title,
+.hero--bg h1 { color: #FFFFFF !important; }
+.hero--bg .hero__lead,
+.hero--bg .lead,
+.hero--bg .hero__note { color: #EFE7FB !important; }
+.hero--bg .eyebrow { color: #C4B5FD !important; }
+/* 次按钮在深底上改白描边白字；主按钮保持主紫白字不反色 */
+.hero--bg .button--secondary {
+  border-color: rgba(255,255,255,.75);
+  color: #FFFFFF;
+}
+.hero--bg .button--secondary:hover {
+  background: rgba(255,255,255,.14);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* ---- 各页背景图与定位（主体不被切） ---- */
+/* projects：隧道小车在中下部，背景略上移 */
+.hero--projects::before {
+  background-image: url("../assets/backgrounds/bg-tunnel.webp");
+  background-position: center 58%;
+}
+/* research：实验室居中 */
+.hero--research::before {
+  background-image: url("../assets/backgrounds/bg-lab.webp");
+  background-position: center center;
+}
+/* team：地球在左，背景左对齐 */
+.hero--team::before {
+  background-image: url("../assets/backgrounds/bg-globe.webp");
+  background-position: left center;
+}
+/* contact：城市天际线在底部 */
+.hero--contact::before {
+  background-image: url("../assets/backgrounds/bg-city.webp");
+  background-position: center 70%;
+}
+/* 404：隧道中央小车 */
+.hero--404::before {
+  background-image: url("../assets/backgrounds/bg-tunnel.webp");
+  background-position: center 60%;
+}
+/* 各页 image-set 兜底覆盖 */
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .hero--projects::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-tunnel.png")  type("image/png"));
+  }
+  .hero--research::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-lab.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-lab.png")  type("image/png"));
+  }
+  .hero--team::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-globe.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-globe.png")  type("image/png"));
+  }
+  .hero--contact::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-city.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-city.png")  type("image/png"));
+  }
+  .hero--404::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-tunnel.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-tunnel.png")  type("image/png"));
+  }
+}
+
+/* ---- 首页：背景只铺左侧文字栏，右侧食速达产品图保持白底原样 ---- */
+.hero--local-bg {
+  position: relative;
+  isolation: isolate;
+}
+.hero--local-bg::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 56%;
+  background: url("../assets/backgrounds/bg-city.webp") center left / cover no-repeat;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .hero--local-bg::before {
+    background-image: image-set(
+      url("../assets/backgrounds/bg-city.webp") type("image/webp"),
+      url("../assets/backgrounds/bg-city.png")  type("image/png"));
+  }
+}
+/* 首页 H1/副标题/可信条反白，仅作用于 .hero__copy 内 */
+.hero--local-bg .hero__copy .hero__title { color: #FFFFFF !important; }
+.hero--local-bg .hero__copy .hero__lead,
+.hero--local-bg .hero__copy .hero__note,
+.hero--local-bg .hero__copy .hero__slogan { color: #EFE7FB !important; }
+.hero--local-bg .hero__copy .eyebrow { color: #C4B5FD !important; }
+.hero--local-bg .button--secondary {
+  border-color: rgba(255,255,255,.75);
+  color: #FFFFFF;
+}
+.hero--local-bg .button--secondary:hover {
+  background: rgba(255,255,255,.14);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* 深色 Hero 上的紫色花纹压低亮度，避免过亮 */
+.hero--bg .orn { opacity: .06; }
+.hero--local-bg .orn--dots { opacity: .06; }
+
+/* ---- 全幅 banner 高度分档 ---- */
+.hero--bg { min-height: 300px; }
+@media (min-width: 768px)  { .hero--bg { min-height: 360px; } }
+@media (min-width: 1024px) { .hero--bg { min-height: 420px; } }
+/* 窄 banner：hero--bg 分档之后再声明，保证 contact/404 高度生效 */
+/* 缩减上下留白，让深色 banner 尽量贴近规范的窄幅观感（文案与复制框完整保留） */
+.hero--contact, .hero--404 { min-height: 160px; padding-block: var(--space-5); }
+@media (min-width: 768px)  { .hero--contact, .hero--404 { min-height: 220px; padding-block: var(--space-6); } }
+
+/* 404 内容多，保留足够高度承载 404 大字与 CTA（背景仍 cover 不裁主体） */
+.notfound.hero--bg { min-height: 68vh; }
+
+/* ---- 响应式：首页局部背景在窄屏改为顶部整宽条 ---- */
+@media (max-width: 1023px) {
+  .hero--local-bg::before {
+    width: 100%;
+    height: 280px;
+    bottom: auto;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background-position: center top;
+  }
+  .bg-scrim--local::after {
+    height: 280px;
+    bottom: auto;
+    background: linear-gradient(180deg, rgba(18,11,32,.82), rgba(18,11,32,.35));
+  }
+}
+@media (max-width: 767px) {
+  .hero--local-bg::before,
+  .bg-scrim--local::after { height: 220px; }
+  /* 移动端副标题/可信条/Slogan 落在产品图上方白底区，改回深紫，白字会看不清 */
+  .hero--local-bg .hero__copy .hero__lead,
+  .hero--local-bg .hero__copy .hero__note,
+  .hero--local-bg .hero__copy .hero__slogan { color: var(--color-text-body) !important; }
+  .hero--local-bg .button--secondary {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-body);
+  }
+  /* team 375 档：地球左对齐偏右移，让主体进入视口 */
+  .hero--team::before { background-position: 35% center; }
+}
