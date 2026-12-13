@@ -166,6 +166,8 @@ ol {
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
@@ -173,6 +175,7 @@ ol {
 }
 
 .section {
+  position: relative;
   padding-block: var(--section-gap);
 }
 
@@ -215,13 +218,14 @@ ol {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-bg);
+  background-color: var(--color-nav-bg);
+  background-image: linear-gradient(100deg, var(--color-nav-bg), var(--color-nav-bg-2));
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
 @supports (backdrop-filter: blur(12px)) {
   .site-header {
-    background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    background-color: color-mix(in srgb, var(--color-nav-bg) 92%, transparent);
     backdrop-filter: blur(12px);
   }
 }
@@ -244,10 +248,28 @@ ol {
   gap: var(--space-2);
   min-width: 0;
   min-height: var(--tap-min);
-  color: var(--color-text);
+  color: var(--color-nav-ink);
   font-size: var(--fs-h4);
   font-weight: var(--fw-bold);
   overflow-wrap: anywhere;
+}
+
+/* 官方青蓝 Logo 用白底 chip 承载，避免压在淡紫导航上撞色 */
+.site-nav__logo-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.site-nav__logo-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 
 .site-nav__logo-mark {
@@ -271,9 +293,9 @@ ol {
   min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding-inline: var(--space-2);
-  border: var(--border-width) solid var(--color-accent);
+  border: var(--border-width) solid var(--color-nav-ink);
   border-radius: var(--radius-pill);
-  color: var(--color-accent);
+  color: var(--color-nav-ink);
   font-size: var(--fs-mini);
   font-weight: var(--fw-semibold);
   white-space: nowrap;
@@ -325,7 +347,7 @@ ol {
   overflow: hidden;
   visibility: hidden;
   list-style: none;
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-nav-bg-2);
   border-bottom: var(--border-width) solid var(--color-border);
   transition: max-height var(--transition-base) var(--ease),
               visibility var(--transition-base) var(--ease);
@@ -350,7 +372,7 @@ ol {
   min-height: 48px;
   padding-inline: var(--space-3);
   border-left: 3px solid transparent;
-  color: var(--color-text-body);
+  color: var(--color-nav-ink);
   font-size: var(--fs-body);
 }
 
@@ -1202,12 +1224,13 @@ ol {
   overflow-wrap: anywhere;
 }
 
-/* ---------- 页脚 ---------- */
+/* ---------- 页脚（深紫收尾，与上呼应） ---------- */
 .site-footer {
   padding-top: var(--space-7);
   padding-bottom: var(--space-6);
-  border-top: var(--border-width) solid var(--color-border);
-  background-color: var(--color-bg-alt);
+  border-top: var(--border-width) solid var(--color-footer-bg);
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-ink);
 }
 
 .site-footer__grid {
@@ -1228,24 +1251,41 @@ ol {
   }
 }
 
+/* 页脚白底 chip 承载青蓝 Logo */
+.site-footer__logo-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.site-footer__logo-img {
+  display: block;
+  width: auto;
+  height: 64px;
+}
+
 .site-footer__brand {
   font-size: var(--fs-h4);
   font-weight: var(--fw-bold);
-  color: var(--color-text);
+  color: var(--color-footer-ink);
 }
 
 .site-footer__tagline {
   margin-top: var(--space-2);
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
-  color: var(--color-text-muted);
+  color: var(--color-footer-ink);
 }
 
 .site-footer__heading {
   margin: 0 0 var(--space-3);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  color: var(--color-footer-ink);
 }
 
 .site-footer__list {
@@ -1256,12 +1296,12 @@ ol {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
-  color: var(--color-text-body);
+  color: var(--color-footer-ink);
   font-size: var(--fs-caption);
 }
 
 .site-footer__link:hover {
-  color: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .site-footer__email {
@@ -1270,8 +1310,14 @@ ol {
   padding-block: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  color: var(--color-accent);
+  color: var(--color-footer-ink);
   overflow-wrap: anywhere;
+}
+
+/* 页脚内复用 .caption / .numeric 的段落统一改浅字，保证深紫底可读 */
+.site-footer .caption,
+.site-footer .numeric {
+  color: var(--color-footer-ink);
 }
 
 .site-footer__meta {
@@ -1280,10 +1326,10 @@ ol {
   gap: var(--space-2);
   margin-top: var(--space-6);
   padding-top: var(--space-5);
-  border-top: var(--border-width) solid var(--color-divider);
+  border-top: var(--border-width) solid var(--color-border-strong);
   font-size: var(--fs-mini);
   line-height: var(--lh-caption);
-  color: var(--color-text-caption);
+  color: var(--color-footer-ink);
 }
 
 @media (min-width: 768px) {
@@ -1458,6 +1504,66 @@ ol {
   }
 }
 
+/* ---------- 白紫换肤：紫色装饰花纹（纯装饰，不承载信息） ----------
+   色值全部来自 tokens 变量；靠 currentColor / color-mix 派生，不在本文件硬编码色值 */
+.orn {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--color-ornament);
+}
+
+.orn--arcs {
+  top: calc(var(--space-8) * -1);
+  right: calc(var(--space-8) * -1);
+  width: 560px;
+  height: 560px;
+  max-width: 90vw;
+  max-height: 90vw;
+  opacity: var(--ornament-opacity);
+}
+
+.orn--dots {
+  left: 0;
+  bottom: calc(var(--space-5) * -1);
+  width: 260px;
+  height: 180px;
+  opacity: var(--ornament-opacity);
+  background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.orn--blob-a,
+.orn--blob-b {
+  width: 420px;
+  height: 420px;
+  max-width: 90vw;
+  max-height: 90vw;
+  filter: blur(10px);
+  opacity: var(--ornament-opacity);
+}
+
+.orn--blob-a {
+  right: calc(var(--space-9) * -1);
+  top: 20%;
+  background: radial-gradient(circle, var(--color-ornament), transparent 68%);
+}
+
+.orn--blob-b {
+  left: calc(var(--space-9) * -1);
+  bottom: 10%;
+  background: radial-gradient(circle, var(--color-accent-2), transparent 68%);
+}
+
+.section-divider {
+  height: var(--border-width);
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+}
+
+/* 内容压在花纹之上：.container 已设 position:relative; z-index:1 */
+
 /* ---------- 降级：降低动态效果 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1475,4 +1581,40 @@ ol {
   .button--primary:hover {
     transform: none;
   }
+
+  .orn {
+    display: none;
+  }
+}
+
+/* ---------- 白紫换肤新增小工具 ---------- */
+/* 窄屏导航用简称（首页/产品/技术/关于/联系），宽屏用全称 */
+.nav-label-short {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav-label-full {
+    display: none;
+  }
+
+  .nav-label-short {
+    display: inline;
+  }
+}
+
+.hero__slogan {
+  margin-bottom: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+}
+
+/* 首页进展四卡：数字位走 stat 规范，占位文案不填实 */
+.progress-card__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent-soft-text);
+  overflow-wrap: anywhere;
 }

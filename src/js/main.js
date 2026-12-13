@@ -2,26 +2,25 @@
    main.js — 全站唯一原生脚本
    职责：导航折叠 / 项目标签筛选 / mailto 组装 / 邮箱复制 / 返回顶部
    无依赖、无构建步骤；所有 mailto 一律经 buildMailto() 生成
+   本轮换肤：收件人三键改为 partnership / franchise / media（商务合作 / 渠道加盟 / 媒体与其他）
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- 收件人三键映射（site-spec v1.1 §5.2，冻结） ----------
-     三键默认同指 [联系邮箱]。老板填一个改一处；填三个分别替换。 */
+  /* ---------- 收件人三键映射（三类入口，占位邮箱待老板回填） ----------
+     三键默认值指向各自展示占位；老板填真实邮箱时只改这里。
+     页面明文由同一份 SITE_EMAILS 写入，杜绝「显示一个、跳转另一个」。 */
   var SITE_EMAILS = {
-    partnership: '[联系邮箱]',
-    student: '[联系邮箱]',
-    visits: '[联系邮箱]'
+    partnership: '[待补充：商务合作邮箱]',
+    franchise:   '[待补充：加盟合作邮箱]',
+    media:       '[待补充：媒体联系邮箱]'
   };
 
-  /* ---------- 六个 mailto 入口（site-spec v1.1 §5.2，逐字冻结） ---------- */
+  /* ---------- 三类 mailto 入口：入口名即收件人键，主题/正文按 content-plan 三类入口 ---------- */
   var MAILTO_ENTRIES = {
-    cooperation: { key: 'partnership', subject: '合作咨询',     body: '您好，我想咨询：' },
-    research:    { key: 'partnership', subject: '研究方向咨询', body: '您好，我想咨询：' },
-    project:     { key: 'partnership', subject: '项目合作咨询', body: '您好，我想咨询：' },
-    teacher:     { key: 'partnership', subject: '找老师咨询',   body: '您好，我想咨询：' },
-    student:     { key: 'student',     subject: '学生加入咨询', body: '您好，我想了解：' },
-    visits:      { key: 'visits',      subject: '参观预约',     body: '您好，我想预约参观，人数与时间是：' }
+    partnership: { key: 'partnership', subject: '商务合作', body: '您好，我想咨询：' },
+    franchise:   { key: 'franchise',   subject: '渠道加盟', body: '您好，我想咨询：' },
+    media:       { key: 'media',       subject: '媒体与其他', body: '您好，我想咨询：' }
   };
 
   /**

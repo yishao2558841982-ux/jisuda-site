@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淡紫白底风格预览 · 智能网联汽车研究中心</title>
+<!--
+  设计预览专用单文件，不依赖线上 style.css / tokens.css。
+  双击即可在浏览器打开。所有图片引用相对路径指向 assets/images/。
+  展示类占位（[实训室名称] / [联系邮箱] / 【待替换：N】等）保持原样，未编造数据。
+-->
+<style>
+/* ============ 预览专用配色 token（与线上深色 tokens 隔离）============ */
+:root{
+  --pv-nav-bg:#ece3f8;        /* 导航栏淡紫底 */
+  --pv-nav-bg-2:#e8dcf7;      /* 导航渐变第二色 */
+  --pv-nav-ink:#4a2f7a;       /* 导航文字深紫（对 nav-bg 8.55:1） */
+  --pv-bg:#ffffff;            /* 主背景白 */
+  --pv-bg-soft:#faf8fd;       /* 极浅紫区块底 */
+  --pv-bg-lilac:#f3ecfb;      /* 浅紫区块底 */
+  --pv-primary:#7c3aed;       /* 强调紫：按钮/链接（白字 5.70:1） */
+  --pv-primary-deep:#6b46c1;  /* 深紫：hover/装饰（白字 6.42:1） */
+  --pv-primary-ink:#5b21b6;   /* 更深的紫，用于链接文字 */
+  --pv-ink:#3b2359;           /* 标题深紫（对白 13.37:1） */
+  --pv-body:#3d3550;          /* 正文灰紫（对白 11.52:1） */
+  --pv-muted:#6b5f82;         /* 次要文字（对白 5.86:1） */
+  --pv-line:#e8e0f2;          /* 分隔线 */
+  --pv-ornament:#7c3aed;      /* 花纹主色，靠 opacity 控制强度 */
+  --pv-footer-bg:#4a2f7a;     /* 页脚深紫底 */
+  --pv-footer-ink:#efe7fb;    /* 页脚文字（对 footer-bg 8.84:1） */
+  --pv-container:1200px;
+  --pv-pad:20px;
+  --pv-radius:16px;
+  --pv-shadow:0 18px 50px rgba(74,47,122,.12);
+  --pv-shadow-hover:0 22px 60px rgba(124,58,237,.20);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--pv-bg);color:var(--pv-body);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;}
+a{color:var(--pv-primary-ink);text-decoration:none;}
+button{font:inherit;color:inherit;}
+h1,h2,h3,h4{margin:0;color:var(--pv-ink);font-weight:700;line-height:1.2;}
+p{margin:0 0 16px;} p:last-child{margin-bottom:0;}
+:focus-visible{outline:2px solid var(--pv-primary);outline-offset:3px;border-radius:6px;}
+.container{width:100%;max-width:var(--pv-container);margin-inline:auto;padding-inline:var(--pv-pad);}
+.section{padding-block:clamp(64px,8vw,120px);position:relative;}
+.eyebrow{
+  display:inline-block;margin-bottom:14px;font-size:13px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--pv-primary-ink);
+}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.7;color:var(--pv-body);max-width:60ch;}
+.caption{font-size:14px;color:var(--pv-muted);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ============ 预览模式提示条 ============ */
+.preview-banner{
+  position:relative;z-index:60;background:#31204f;color:#f3ecfb;
+  font-size:13px;text-align:center;padding:9px 16px;letter-spacing:.02em;
+}
+.preview-banner strong{color:#d8b4fe;}
+
+/* ============ 导航（淡紫底）============ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(100deg,var(--pv-nav-bg),var(--pv-nav-bg-2));
+  border-bottom:1px solid rgba(74,47,122,.10);
+  backdrop-filter:blur(10px);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:var(--pv-container);margin-inline:auto;padding-inline:var(--pv-pad);
+  min-height:68px;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--pv-nav-ink);font-weight:700;font-size:18px;}
+.brand-mark{width:30px;height:30px;flex:none;color:var(--pv-primary);}
+.nav-checkbox{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.nav-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;border-radius:10px;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--pv-nav-ink);border-radius:2px;}
+.nav-burger:hover{background:rgba(124,58,237,.10);}
+.nav-menu{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0;}
+.nav-menu a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;
+  color:var(--pv-nav-ink);font-size:15px;font-weight:600;
+}
+.nav-menu a:hover{background:rgba(124,58,237,.12);color:var(--pv-primary-ink);}
+.nav-menu a.is-current{background:rgba(124,58,237,.16);color:var(--pv-primary-ink);}
+.nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  background:var(--pv-primary);color:#fff;border-radius:999px;font-weight:600;font-size:15px;
+}
+.nav-cta:hover{background:var(--pv-primary-deep);}
+
+/* ============ 通用按钮 ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;
+  border:1px solid transparent;transition:all .2s ease;cursor:pointer;
+}
+.btn-primary{background:var(--pv-primary);color:#fff;}
+.btn-primary:hover{background:var(--pv-primary-deep);transform:translateY(-2px);box-shadow:var(--pv-shadow-hover);}
+.btn-ghost{background:rgba(124,58,237,.06);color:var(--pv-primary-ink);border-color:rgba(124,58,237,.35);}
+.btn-ghost:hover{background:rgba(124,58,237,.12);border-color:var(--pv-primary);}
+.btn-link{min-height:44px;padding:0;background:none;border:0;color:var(--pv-primary-ink);font-weight:600;}
+.btn-link:hover{color:var(--pv-primary);text-decoration:underline;}
+
+/* ============ 装饰花纹（克制：低透明度）============ */
+.orn{position:absolute;pointer-events:none;z-index:0;}
+.orn--arcs{top:-40px;right:-60px;width:560px;height:560px;opacity:.10;}
+.orn--dots{left:0;bottom:-30px;width:260px;height:180px;opacity:.10;
+  background-image:radial-gradient(var(--pv-ornament) 1.5px,transparent 1.5px);
+  background-size:22px 22px;}
+.orn--blob-a{width:420px;height:420px;right:-120px;top:20%;
+  background:radial-gradient(circle,rgba(124,58,237,.16),transparent 68%);filter:blur(10px);}
+.orn--blob-b{width:360px;height:360px;left:-140px;bottom:10%;
+  background:radial-gradient(circle,rgba(167,139,250,.16),transparent 68%);filter:blur(10px);}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.28),transparent);}
+
+/* ============ Hero ============ */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#faf8fd 100%);}
+.hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+  padding-block:clamp(56px,7vw,96px);
+}
+.hero-copy .eyebrow{margin-bottom:18px;}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.14;letter-spacing:-.02em;max-width:16ch;margin-bottom:22px;}
+.hero h1 .accent{color:var(--pv-primary);}
+.hero .lead{margin-bottom:28px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px;}
+.hero-media{position:relative;}
+.hero-media img{
+  width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;
+  border-radius:var(--pv-radius);box-shadow:var(--pv-shadow);
+  border:1px solid rgba(124,58,237,.10);
+}
+.hero-media figcaption{margin-top:10px;font-size:13px;color:var(--pv-muted);text-align:right;}
+
+/* ============ 四栏能力 ============ */
+.capabilities{background:var(--pv-bg);}
+.capabilities .section-head{max-width:62ch;margin-bottom:clamp(36px,5vw,56px);}
+.capabilities h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px;}
+.feature-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+.feature{
+  position:relative;padding:30px 26px;border-radius:var(--pv-radius);
+  background:var(--pv-bg-soft);border:1px solid var(--pv-line);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--pv-shadow-hover);border-color:rgba(124,58,237,.35);}
+.feature-word{
+  font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--pv-primary-ink);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.feature h3{font-size:22px;margin-bottom:14px;color:var(--pv-ink);}
+.feature ul{list-style:none;margin:0;padding:0;}
+.feature li{position:relative;padding-left:18px;margin-bottom:8px;font-size:15px;color:var(--pv-body);}
+.feature li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pv-primary);}
+.feature-icon{width:36px;height:36px;color:var(--pv-primary);margin-bottom:16px;}
+
+/* ============ 食速达展示区 ============ */
+.showcase{background:var(--pv-bg-lilac);overflow:hidden;}
+.showcase-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+.showcase h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:16px;}
+.showcase-points{list-style:none;margin:20px 0 26px;padding:0;}
+.showcase-points li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--pv-body);}
+.showcase-points li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--pv-primary);}
+.showcase-photos{display:grid;grid-template-columns:1fr;gap:16px;}
+.showcase-photos img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;
+  border-radius:var(--pv-radius);border:1px solid rgba(124,58,237,.12);box-shadow:var(--pv-shadow);
+}
+.photo-note{font-size:12px;color:var(--pv-muted);margin-top:8px;text-align:center;}
+
+/* ============ 数据条 ============ */
+.stats{background:var(--pv-bg);}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.stat{padding:24px 20px;border-radius:14px;background:var(--pv-bg-soft);border:1px solid var(--pv-line);text-align:center;}
+.stat-value{font-size:clamp(28px,3vw,40px);font-weight:800;color:var(--pv-primary);line-height:1.1;margin-bottom:8px;}
+.stat-label{font-size:14px;color:var(--pv-muted);}
+
+/* ============ 项目卡片 ============ */
+.projects{background:var(--pv-bg-soft);}
+.projects h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:clamp(28px,4vw,44px);}
+.project-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+.project-card{
+  background:#fff;border-radius:var(--pv-radius);overflow:hidden;border:1px solid var(--pv-line);
+  box-shadow:var(--pv-shadow);transition:transform .25s ease,box-shadow .25s ease;
+}
+.project-card:hover{transform:translateY(-4px);box-shadow:var(--pv-shadow-hover);}
+.project-thumb{
+  aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f3ecfb,#e8dcf7);color:var(--pv-primary-ink);
+}
+.project-thumb svg{width:56px;height:56px;opacity:.7;}
+.project-body{padding:24px;}
+.project-body h3{font-size:20px;margin-bottom:10px;}
+.project-body p{font-size:15px;color:var(--pv-body);margin-bottom:16px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{font-size:12px;color:var(--pv-primary-ink);background:rgba(124,58,237,.08);border-radius:999px;padding:5px 12px;}
+
+/* ============ 新闻 / 联系 ============ */
+.news{background:var(--pv-bg);}
+.news-grid{display:grid;grid-template-columns:1fr;gap:48px;}
+.news h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:24px;}
+.news-list{list-style:none;margin:0;padding:0;}
+.news-list li{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-bottom:1px solid var(--pv-line);}
+.news-list time{font-size:13px;color:var(--pv-primary-ink);font-weight:600;}
+.news-list .ntitle{color:var(--pv-ink);font-weight:600;font-size:16px;}
+.news-list a:hover .ntitle{color:var(--pv-primary);text-decoration:underline;}
+.cta-panel{
+  position:relative;overflow:hidden;border-radius:var(--pv-radius);padding:clamp(28px,4vw,48px);
+  background:linear-gradient(135deg,#ede4f9,#e3d4f6);border:1px solid rgba(124,58,237,.18);
+}
+.cta-panel h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px;}
+.cta-panel p{margin-bottom:22px;}
+.cta-email{
+  display:inline-block;margin-top:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  color:var(--pv-primary-ink);font-size:16px;word-break:break-all;
+}
+
+/* ============ 页脚 ============ */
+.site-footer{background:var(--pv-footer-bg);color:var(--pv-footer-ink);padding-block:56px 28px;}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+.site-footer h3{color:#fff;font-size:16px;margin-bottom:14px;}
+.site-footer p,.site-footer a{color:var(--pv-footer-ink);font-size:14px;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-brand{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;}
+.footer-list{list-style:none;margin:0;padding:0;}
+.footer-list li{margin-bottom:6px;}
+.footer-meta{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:#d8cced;}
+
+/* ============ 响应式 ============ */
+@media(min-width:768px){
+  :root{--pv-pad:32px;}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .showcase-photos{grid-template-columns:repeat(2,1fr);}
+  .stat-grid{grid-template-columns:repeat(4,1fr);}
+  .project-grid{grid-template-columns:repeat(2,1fr);}
+  .news-grid{grid-template-columns:1.2fr .9fr;}
+  .footer-grid{grid-template-columns:1.3fr 1fr 1.1fr;}
+  .hero-grid{grid-template-columns:1fr;}
+}
+@media(min-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;}
+  .feature-grid{grid-template-columns:repeat(4,1fr);}
+  .project-grid{grid-template-columns:repeat(3,1fr);}
+  .nav-cta{margin-left:6px;}
+}
+@media(max-width:767px){
+  .nav-burger{display:flex;}
+  .nav-menu{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:2px;padding:12px var(--pv-pad) 18px;
+    background:linear-gradient(180deg,var(--pv-nav-bg),var(--pv-nav-bg-2));
+    border-bottom:1px solid rgba(74,47,122,.12);box-shadow:0 12px 24px rgba(74,47,122,.10);
+  }
+  .nav-menu a{padding-inline:12px;}
+  .nav-checkbox:checked ~ .nav-menu{display:flex;}
+  .nav-checkbox:checked ~ .nav-burger span:nth-child(2){opacity:0;}
+  .hero-actions .btn{flex:1 1 100%;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  .feature:hover,.project-card:hover,.btn-primary:hover{transform:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">🔍 设计预览模式 · 这是<b>新风格效果稿</b>，<strong>并非线上版本</strong>；线上站点当前仍为深色科技风，本页未修改任何线上文件。</div>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="[实训室名称] 首页">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20.5 7v10L12 22 3.5 17V7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M12 8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      [实训室名称]
+    </a>
+    <input type="checkbox" id="navToggle" class="nav-checkbox" aria-label="展开导航菜单">
+    <label for="navToggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="主导航">
+      <ul class="nav-menu">
+        <li><a href="#top" class="is-current" aria-current="page">首页</a></li>
+        <li><a href="#capabilities">研究方向</a></li>
+        <li><a href="#projects">项目成果</a></li>
+        <li><a href="#news">新闻动态</a></li>
+        <li><a href="#contact" class="nav-cta">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="orn orn--arcs" viewBox="0 0 560 560" aria-hidden="true">
+      <circle cx="470" cy="90" r="150" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="470" cy="90" r="240" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="470" cy="90" r="330" fill="none" stroke="#7c3aed" stroke-width="2"/>
+    </svg>
+    <span class="orn orn--dots" aria-hidden="true"></span>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Intelligent Connected Vehicles</span>
+          <h1 id="hero-title">欢迎来到<span class="accent">智能网联汽车</span>研究中心</h1>
+          <p class="lead">从传感器感知、决策规划到车路协同，五个研究方向配真车与路侧设备，课程和项目都按真实工程流程来做。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#capabilities">看研究方向</a>
+            <a class="btn btn-ghost" href="#projects">浏览项目成果</a>
+          </div>
+          <p class="caption">成立于【待替换：成立年份】，现有【待替换：设备台套数】台套设备、承担横向课题【待替换：N】项、合作企业【待替换：N】家。</p>
+        </div>
+        <figure class="hero-media">
+          <img src="../../assets/images/shisuda-hero.webp" alt="食速达自动驾驶外卖配送车行驶在校园道路上，车身集成感知传感器与封闭式配送箱" width="1536" height="1024" loading="eager" fetchpriority="high">
+          <figcaption>食速达 · 自动驾驶配送车实训平台（图片右下角为 AI 生成标识）</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- 四栏能力 -->
+  <section class="section capabilities" id="capabilities" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <h2 id="cap-title">覆盖单车智能到车路协同的完整能力链</h2>
+        <p class="lead">围绕智能网联汽车产业链搭建实训与科研环境，学生用与产业同型的设备完成课程实验和项目，企业在这里做方案验证与人才联合培养。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div class="feature-word">Perception</div>
+          <h3>感知</h3>
+          <ul><li>多传感器融合</li><li>定位与目标识别</li></ul>
+        </article>
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 15l3-8 4 6 3-4 2 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="feature-word">Decision</div>
+          <h3>决策</h3>
+          <ul><li>决策规划</li><li>路径规划</li></ul>
+        </article>
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 10.8 7.4-3.6m-7.4 6 7.4 3.6" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div class="feature-word">Cooperation</div>
+          <h3>协同</h3>
+          <ul><li>车联网 V2X</li><li>OBU / RSU、C-V2X</li><li>车路协同</li></ul>
+        </article>
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V8m6 12V4m6 16v-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div class="feature-word">Operation</div>
+          <h3>运营</h3>
+          <ul><li>实训设备</li><li>课程实验</li><li>校企联合培养</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 食速达展示区 -->
+  <section class="section showcase" aria-labelledby="showcase-title">
+    <span class="orn orn--blob-a" aria-hidden="true"></span>
+    <div class="container">
+      <div class="showcase-grid">
+        <div class="showcase-copy">
+          <span class="eyebrow">Shisuda · 食速达</span>
+          <h2 id="showcase-title">开进校园的自动驾驶配送车</h2>
+          <p class="lead">以低速自动驾驶平台为载体，把感知、定位与路径规划能力放进真实园区场景，让学生完成从调试到运营的完整训练。</p>
+          <ul class="showcase-points">
+            <li>园区场景自主循迹与障碍规避</li>
+            <li>车顶传感器阵列与封闭式配送箱</li>
+            <li>校园取餐等真实运营场景验证</li>
+          </ul>
+          <a class="btn btn-primary" href="#projects">了解项目</a>
+        </div>
+        <div class="showcase-photos">
+          <figure>
+            <img src="../../assets/images/shisuda-side.webp" alt="食速达无人配送车侧面特写，展示车顶激光雷达与封闭式配送箱" width="1024" height="1024" loading="lazy" decoding="async">
+            <figcaption class="photo-note">整车侧面 · 传感器与配送箱（完整保留水印）</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/images/shisuda-campus.webp" alt="校园场景中学生使用手机扫码，从食速达无人配送车取餐" width="1024" height="1024" loading="lazy" decoding="async">
+            <figcaption class="photo-note">校园取餐场景（完整保留水印）</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="section stats" aria-labelledby="stats-title">
+    <div class="container">
+      <h2 id="stats-title" class="sr-only">实训室概览数据</h2>
+      <div class="stat-grid" role="group" aria-label="实训室概览数据">
+        <div class="stat"><div class="stat-value">—</div><div class="stat-label">【待替换：N】个研究方向</div></div>
+        <div class="stat"><div class="stat-value">—</div><div class="stat-label">【待替换：N】台套实训设备（含【待替换：N】台智能网联整车）</div></div>
+        <div class="stat"><div class="stat-value">—</div><div class="stat-label">【待替换：N】项在研课题</div></div>
+        <div class="stat"><div class="stat-value">—</div><div class="stat-label">【待替换：N】名双师型指导教师</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目卡片 -->
+  <section class="section projects" id="projects" aria-labelledby="proj-title">
+    <div class="container">
+      <span class="eyebrow">Projects</span>
+      <h2 id="proj-title">正在做的项目</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-thumb" role="img" aria-label="基于 C-V2X 的交叉路口通行优化 配图占位"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div class="project-body"><h3>基于 C-V2X 的交叉路口通行优化</h3><p>绿灯引导使通行效率提升<span class="tag">【待替换：N】</span>%。</p><div class="tags"><span class="tag">车联网 V2X</span><span class="tag">车路协同</span></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb" role="img" aria-label="低速自动驾驶感知与决策平台 配图占位"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="project-body"><h3>低速自动驾驶感知与决策平台</h3><p>园区场景自主循迹，定位精度<span class="tag">【待替换：N】</span>厘米。</p><div class="tags"><span class="tag">自动驾驶感知与决策</span></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb" role="img" aria-label="智能网联汽车信息安全检测 配图占位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div class="project-body"><h3>智能网联汽车信息安全检测</h3><p>形成 CAN 总线检测报告<span class="tag">【待替换：N】</span>份。</p><div class="tags"><span class="tag">智能网联汽车</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻 / 联系 -->
+  <section class="section news" id="news" aria-labelledby="news-title">
+    <span class="orn orn--blob-b" aria-hidden="true"></span>
+    <div class="container">
+      <div class="news-grid">
+        <div>
+          <span class="eyebrow">News</span>
+          <h2 id="news-title">新闻动态</h2>
+          <ul class="news-list">
+            <li><a href="#news"><time>【待替换：日期】</time><span class="ntitle">【待替换：新闻标题 · 示例占位，非真实内容】</span></a></li>
+            <li><a href="#news"><time>【待替换：日期】</time><span class="ntitle">【待替换：新闻标题 · 示例占位，非真实内容】</span></a></li>
+            <li><a href="#news"><time>【待替换：日期】</time><span class="ntitle">【待替换：新闻标题 · 示例占位，非真实内容】</span></a></li>
+          </ul>
+        </div>
+        <aside class="cta-panel" id="contact">
+          <span class="eyebrow">Contact</span>
+          <h2>有课题、有设备、有想法，直接找我们</h2>
+          <p>无论是横向课题、设备共建，还是学生实习与参观，都可以直接邮件联系，不用走表单。</p>
+          <a class="btn btn-primary" href="mailto:[联系邮箱]">发邮件聊合作</a>
+          <div class="cta-email">[联系邮箱]</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">[实训室名称]</p>
+        <p>聚焦智能网联汽车与车路协同的实训与科研平台。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-list"><li><a href="#top">首页</a></li><li><a href="#capabilities">研究方向</a></li><li><a href="#projects">项目成果</a></li><li><a href="#news">新闻动态</a></li><li><a href="#contact">联系</a></li></ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <p><a href="mailto:[联系邮箱]">[联系邮箱]</a></p>
+        <p>单位：[所属单位]</p>
+        <p>地址：[地址]</p>
+        <p>电话：[电话]</p>
+      </div>
+    </div>
+    <div class="footer-meta"><span>[备案号]</span><span>© [待替换：年份] [实训室名称]</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

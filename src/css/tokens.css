@@ -1,62 +1,63 @@
 /* ============================================================
-   tokens.css — [实训室名称] 展示站 全站唯一样式变量源
+   tokens.css — 苏州邻配人工智能科技有限公司（邻配智驾）官网 全站唯一样式变量源
    色板 / 字号 / 间距由 docs/design-spec.md 冻结，勿在别处硬编码
+   本轮白紫换肤：只换颜色值，字号/间距/布局/圆角/动效/断点结构不动
    ============================================================ */
 
 :root {
-  /* ---- 中性色阶（11） ---- */
-  --n-50:  #F5F7FB;
-  --n-100: #E6EBF5;
-  --n-200: #C9D2E3;
-  --n-300: #9AA6BF;
-  --n-400: #8B97B2;
-  --n-500: #7E89A3;
-  --n-600: #64748B;
-  --n-700: #3A4560;
-  --n-800: #2A3450;
-  --n-900: #151B2E;
-  --n-950: #0B1120;
+  /* ---- 中性色阶（11，紫调） ---- */
+  --n-50:  #F6F3FC;
+  --n-100: #EDE6F8;
+  --n-200: #DCD2EC;
+  --n-300: #B9A9D2;
+  --n-400: #9B8FB0;
+  --n-500: #7E7194;
+  --n-600: #6B5F82;
+  --n-700: #4A3D66;
+  --n-800: #2E2344;
+  --n-900: #1B1230;
+  --n-950: #120B20;
 
   /* ---- 背景 / 表面（5） ---- */
-  --color-bg:            #0B1120;
-  --color-bg-alt:        #0F1628;
-  --color-surface:       #151B2E;
-  --color-surface-hover: #1E2740;
-  --color-surface-inset: #0E1526;
+  --color-bg:            #FFFFFF;
+  --color-bg-alt:        #FAF8FD;
+  --color-surface:       #FFFFFF;
+  --color-surface-hover: #F3ECFB;
+  --color-surface-inset: #F6F3FC;
 
   /* ---- 前景（6） ---- */
-  --color-text:          #F5F7FB;
-  --color-text-body:     #C9D2E3;
-  --color-text-muted:    #9AA6BF;
-  --color-text-caption:  #8B97B2;
-  --color-text-disabled: #7E89A3;
-  --color-on-accent:     #06121F;
+  --color-text:          #3B2359;
+  --color-text-body:     #3D3550;
+  --color-text-muted:    #6B5F82;
+  --color-text-caption:  #6B5F82;
+  --color-text-disabled: #9B8FB0;
+  --color-on-accent:     #FFFFFF;
 
-  /* ---- 身份色 1 · 主亮色 青（5） ---- */
-  --color-accent:           #38BDF8;
-  --color-accent-hover:     #7DD3FC;
-  --color-accent-active:    #0369A1;
-  --color-accent-soft:      #16283A;
-  --color-accent-soft-text: #7DD3FC;
+  /* ---- 身份色 1 · 主紫（5） ---- */
+  --color-accent:           #7C3AED;
+  --color-accent-hover:     #6B46C1;
+  --color-accent-active:    #5B21B6;
+  --color-accent-soft:      #EDE4F9;
+  --color-accent-soft-text: #5B21B6;
 
-  /* ---- 身份色 2 · 辅亮色 紫（5） ---- */
-  --color-accent-2:           #A78BFA;
-  --color-accent-2-hover:     #C4B5FD;
-  --color-accent-2-active:    #7C3AED;
-  --color-accent-2-soft:      #241B3A;
-  --color-accent-2-soft-text: #C4B5FD;
+  /* ---- 身份色 2 · 辅青蓝（5，呼应官方 Logo） ---- */
+  --color-accent-2:           #0891B2;
+  --color-accent-2-hover:     #0E7490;
+  --color-accent-2-active:    #155E75;
+  --color-accent-2-soft:      #ECFEFF;
+  --color-accent-2-soft-text: #0E7490;
 
-  /* ---- 语义色（4） ---- */
-  --color-success: #34D399;
-  --color-warning: #FBBF24;
-  --color-danger:  #F87171;
-  --color-info:    #60A5FA;
+  /* ---- 语义色（4，白底适配加深版） ---- */
+  --color-success: #047857;
+  --color-warning: #92400E;
+  --color-danger:  #B91C1C;
+  --color-info:    #1D4ED8;
 
   /* ---- 描边 / 焦点（4） ---- */
-  --color-border:        #2A3450;
-  --color-border-strong: #64748B;
-  --color-divider:       #232C44;
-  --color-focus:         #38BDF8;
+  --color-border:        #E8E0F2;
+  --color-border-strong: #A99AC4;
+  --color-divider:       #EDE6F8;
+  --color-focus:         #7C3AED;
 
   /* ---- 字体栈（2）：纯系统字体，零外部依赖 ---- */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -120,9 +121,18 @@
   --radius-lg:  16px;
   --radius-pill: 999px;
   --border-width: 1px;
-  --shadow-card:       inset 0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.28);
-  --shadow-card-hover: 0 0 0 1px rgba(56,189,248,.35), 0 12px 32px rgba(0,0,0,.40);
-  --shadow-glow:       0 0 24px rgba(56,189,248,.25);
+  --shadow-card:       inset 0 1px 0 rgba(255,255,255,.8), 0 10px 30px rgba(74,47,122,.08);
+  --shadow-card-hover: 0 0 0 1px rgba(124,58,237,.35), 0 16px 40px rgba(124,58,237,.16);
+  --shadow-glow:       0 10px 28px rgba(124,58,237,.28);
+
+  /* ---- 装饰花纹与导航（白紫换肤新增，供 style.css 使用） ---- */
+  --color-nav-bg:    #ECE3F8;
+  --color-nav-bg-2:  #E8DCF7;
+  --color-nav-ink:   #4A2F7A;
+  --color-footer-bg: #4A2F7A;
+  --color-footer-ink:#EFE7FB;
+  --color-ornament:  #7C3AED;
+  --ornament-opacity:.10;
 
   /* ---- 动效（3） ---- */
   --transition-fast: 150ms;
